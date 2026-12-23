@@ -33,7 +33,10 @@ export function trackEvent(name: EventName, props?: Props) {
 const CONSENT_KEY = 'lingoquesto_consent'
 export type Consent = 'granted' | 'denied'
 
-export const clarityId = (import.meta.env.VITE_CLARITY_ID as string | undefined)?.trim() || ''
+// Sin encadenamiento opcional: rolldown-vite compila `undefined?.trim()` sobre
+// import.meta.env como `(void 0)()` y la app no arranca si la variable no existe.
+const rawClarityId: unknown = import.meta.env.VITE_CLARITY_ID
+export const clarityId = typeof rawClarityId === 'string' ? rawClarityId.trim() : ''
 
 export function getConsent(): Consent | null {
   try {
