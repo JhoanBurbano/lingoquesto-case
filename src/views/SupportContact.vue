@@ -71,7 +71,7 @@
             ></path>
           </svg>
           <span class="font-medium">
-            {{ authStore.isAuthenticated ? 'Volver al Dashboard' : 'Volver al Inicio' }}
+            {{ authStore.isAuthenticated ? 'Volver al Dashboard' : 'Volver al inicio' }}
           </span>
         </router-link>
       </div>
@@ -304,6 +304,8 @@
 </template>
 
 <script setup lang="ts">
+import { toast } from 'vue-sonner'
+import { trackEvent } from '@/lib/analytics'
 import { ref, computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import LingoCharacter from '@/components/atoms/LingoCharacter.vue'
@@ -335,29 +337,18 @@ const useExample = (templateKey: keyof typeof exampleTemplates) => {
   supportMessage.value = exampleTemplates[templateKey]
 }
 
-// Submit support request
+// Enviar solicitud de soporte. Este caso no tiene backend de soporte:
+// se dice con claridad en vez de prometer una respuesta que no llegará.
 const submitSupportRequest = () => {
   if (!supportMessage.value.trim()) {
-    alert('Por favor, escribe tu mensaje de soporte.')
+    toast.error('Escribe tu mensaje antes de enviarlo.')
     return
   }
 
-  // Here you would typically send the support request to your backend
-  console.log('Support request submitted:', {
-    message: supportMessage.value,
-    user: authStore.isAuthenticated
-      ? {
-          id: authStore.user?.id,
-          email: authStore.user?.email,
-          name: authStore.profile?.full_name,
-        }
-      : 'Anonymous',
+  trackEvent('support_contact', { demo: authStore.isDemo })
+  toast.info('Este formulario es parte del demo y no envía mensajes', {
+    description: 'En la versión real, el equipo recibiría tu solicitud por correo.',
   })
-
-  // Show success message
-  alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.')
-
-  // Clear the message
   supportMessage.value = ''
 }
 </script>

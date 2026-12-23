@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_VOICE_CHAT_AUDIO_QUALITY?: string
   readonly VITE_DEV_MODE?: string
   readonly VITE_ENABLE_LOGGING?: string
+  readonly VITE_CLARITY_ID?: string
 }
 
 interface ImportMeta {

@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { authGuard } from './guards'
+import { useAuthStore } from '../stores/auth'
+import { trackEvent } from '../lib/analytics'
 
 const TeacherDashboard = () => import('../views/TeacherDashboard.vue')
 const SlidesView = () => import('../views/Slides.vue')
@@ -33,6 +35,23 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    // Entrada al demo: abre la app por dentro con datos inventados, sin registro
+    path: '/demo',
+    component: HeroBanner,
+    meta: { title: 'Demo', requiresAuth: false },
+    beforeEnter: (to) => {
+      useAuthStore().enterDemo()
+      trackEvent('demo_start', { from: 'link' })
+      const { to: target, ...query } = to.query
+      const path =
+        typeof target === 'string' && target.startsWith('/') && !target.startsWith('//')
+          ? target
+          : '/dashboard'
+      // Se conservan los demás parámetros (p. ej. ?demo para grabar sin aviso)
+      return { path, query }
+    },
+  },
+  {
     path: '/support',
     component: () => import('../views/SupportContact.vue'),
     meta: {
@@ -46,7 +65,7 @@ const routes: RouteRecordRaw[] = [
     path: '/auth/login',
     component: LoginView,
     meta: {
-      title: 'Iniciar Sesión',
+      title: 'Iniciar sesión',
       requiresAuth: false,
     },
   },
@@ -62,7 +81,7 @@ const routes: RouteRecordRaw[] = [
     path: '/auth/forgot-password',
     component: ForgotPasswordView,
     meta: {
-      title: 'Recuperar Contraseña',
+      title: 'Recuperar contraseña',
       requiresAuth: false,
     },
   },
@@ -70,7 +89,7 @@ const routes: RouteRecordRaw[] = [
     path: '/auth/reset-password',
     component: ResetPasswordView,
     meta: {
-      title: 'Restablecer Contraseña',
+      title: 'Restablecer contraseña',
       requiresAuth: false,
     },
   },
@@ -88,7 +107,7 @@ const routes: RouteRecordRaw[] = [
     path: '/dashboard',
     component: TeacherDashboard,
     meta: {
-      title: 'Dashboard',
+      title: 'Panel del profesor',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
     },
@@ -97,7 +116,7 @@ const routes: RouteRecordRaw[] = [
     path: '/slides',
     component: SlidesView,
     meta: {
-      title: 'Slides',
+      title: 'Caso de estudio',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
     },
@@ -115,10 +134,10 @@ const routes: RouteRecordRaw[] = [
     path: '/students',
     component: ComingSoon,
     meta: {
-      title: 'Gestión de Estudiantes',
+      title: 'Gestión de estudiantes',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
-      sectionName: 'Gestión de Estudiantes',
+      sectionName: 'Gestión de estudiantes',
       description:
         'Un sistema completo para administrar la información de tus estudiantes, su progreso y actividades de manera eficiente.',
     },
@@ -127,10 +146,10 @@ const routes: RouteRecordRaw[] = [
     path: '/activities',
     component: ComingSoon,
     meta: {
-      title: 'Biblioteca de Actividades',
+      title: 'Biblioteca de actividades',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
-      sectionName: 'Biblioteca de Actividades',
+      sectionName: 'Biblioteca de actividades',
       description:
         'Crea, organiza y asigna actividades personalizadas para potenciar el aprendizaje de tus estudiantes.',
     },
@@ -139,10 +158,10 @@ const routes: RouteRecordRaw[] = [
     path: '/reports',
     component: ComingSoon,
     meta: {
-      title: 'Reportes Avanzados',
+      title: 'Reportes avanzados',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
-      sectionName: 'Reportes Avanzados',
+      sectionName: 'Reportes avanzados',
       description:
         'Genera reportes detallados sobre el progreso, participación y rendimiento de tus estudiantes.',
     },
@@ -151,10 +170,10 @@ const routes: RouteRecordRaw[] = [
     path: '/progress',
     component: ComingSoon,
     meta: {
-      title: 'Seguimiento de Progreso',
+      title: 'Seguimiento de progreso',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
-      sectionName: 'Seguimiento de Progreso',
+      sectionName: 'Seguimiento de progreso',
       description: 'Monitorea el avance individual y grupal con análisis y visualizaciones.',
     },
   },
@@ -162,10 +181,10 @@ const routes: RouteRecordRaw[] = [
     path: '/calendar',
     component: ComingSoon,
     meta: {
-      title: 'Calendario Académico',
+      title: 'Calendario académico',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
-      sectionName: 'Calendario Académico',
+      sectionName: 'Calendario académico',
       description: 'Organiza clases, tareas y eventos importantes en un calendario inteligente.',
     },
   },
@@ -173,10 +192,10 @@ const routes: RouteRecordRaw[] = [
     path: '/notifications',
     component: ComingSoon,
     meta: {
-      title: 'Centro de Notificaciones',
+      title: 'Centro de notificaciones',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
-      sectionName: 'Centro de Notificaciones',
+      sectionName: 'Centro de notificaciones',
       description: 'Mantente al día con actividades, mensajes y actualizaciones.',
     },
   },
@@ -184,10 +203,10 @@ const routes: RouteRecordRaw[] = [
     path: '/settings',
     component: ComingSoon,
     meta: {
-      title: 'Configuración Avanzada',
+      title: 'Configuración avanzada',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
-      sectionName: 'Configuración Avanzada',
+      sectionName: 'Configuración avanzada',
       description: 'Personaliza tu experiencia con opciones detalladas del sistema.',
     },
   },
@@ -195,7 +214,7 @@ const routes: RouteRecordRaw[] = [
     path: '/oral-practice',
     component: OralPractice,
     meta: {
-      title: 'Práctica Oral',
+      title: 'Práctica oral',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
     },
@@ -204,7 +223,7 @@ const routes: RouteRecordRaw[] = [
     path: '/case-study',
     component: CaseStudyView,
     meta: {
-      title: 'Case Study',
+      title: 'Caso de estudio',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
     },
@@ -213,7 +232,7 @@ const routes: RouteRecordRaw[] = [
     path: '/responsive-test',
     component: ResponsiveTest,
     meta: {
-      title: 'Responsive Test',
+      title: 'Prueba responsive',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
     },
@@ -222,7 +241,7 @@ const routes: RouteRecordRaw[] = [
     path: '/voice-chat',
     component: VoiceChatView,
     meta: {
-      title: 'Voice Chat',
+      title: 'Chat de voz',
       requiresAuth: true,
       allowedRoles: ['teacher', 'student', 'admin'],
     },
@@ -244,7 +263,10 @@ const router = createRouter({
 router.beforeEach(authGuard)
 
 router.afterEach((to) => {
-  document.title = (to.meta?.title as string) || (to.meta?.sectionName as string) || 'LingoQuesto'
+  const section = (to.meta?.title as string) || (to.meta?.sectionName as string)
+  document.title = section
+    ? `${section} · LingoQuesto`
+    : 'LingoQuesto · Tutor de IA para práctica oral'
 })
 
 export default router

@@ -13,8 +13,6 @@ import {
   AudioProcessor,
   AudioFormatUtils,
   AUDIO_CONFIG,
-  type AudioValidationResult,
-  type AudioFormatInfo,
 } from '../audioUtils'
 
 // Mock fetch for testing

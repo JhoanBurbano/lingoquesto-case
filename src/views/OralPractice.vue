@@ -4,6 +4,8 @@ import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useVoiceChatStore } from '@/stores/voiceChat'
 import { useAuthStore } from '@/stores/auth'
 import { toast } from 'vue-sonner'
+import { trackEvent } from '@/lib/analytics'
+import { DEMO_ROOMS } from '@/lib/demo'
 import { Mic2, Users, LogOut } from 'lucide-vue-next'
 import Button from '@/components/atoms/Button.vue'
 import Badge from '@/components/atoms/Badge.vue'
@@ -69,6 +71,7 @@ const onPauseMessage = () => {
 }
 
 const onMessageSent = () => {
+  trackEvent('oral_message_send', { demo: authStore.isDemo })
   toast.success('¡Mensaje enviado! 🎤')
   // Auto-scroll after sending message
   scrollToBottom()
@@ -84,6 +87,7 @@ const handleJoinRoom = async (roomId: string) => {
   const success = await store.joinRoom(roomId)
   if (success) {
     showRoomModal.value = false
+    trackEvent('oral_room_join', { demo: authStore.isDemo })
     toast.success('Te has unido a la sala correctamente')
   } else {
     toast.error('Error al unirse a la sala')
@@ -109,9 +113,13 @@ const loadAvailableRooms = async () => {
 }
 
 // Initialize store
-onMounted(() => {
+onMounted(async () => {
   initializeVoiceChat()
-  loadAvailableRooms()
+  await loadAvailableRooms()
+  // En el demo se entra directo a una sala de ejemplo con conversación
+  if (authStore.isDemo && !store.currentRoom) {
+    await store.joinRoom(DEMO_ROOMS[0].id)
+  }
 })
 </script>
 
@@ -130,7 +138,7 @@ onMounted(() => {
             <h2
               class="text-xl font-['Satoshi',sans-serif] bg-gradient-to-r from-[#967AFE] via-[#48D19C] to-[#FFAF54] bg-clip-text text-transparent"
             >
-              Únete al Chat de Voz
+              Únete al chat de voz
             </h2>
             <p class="text-gray-600 mt-2">
               Practica tu pronunciación y fluidez con mensajes de voz en tiempo real
@@ -153,7 +161,7 @@ onMounted(() => {
                 class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white font-medium rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all transform hover:scale-105 shadow-lg"
               >
                 <Mic2 class="w-4 h-4 mr-2" />
-                Iniciar Sesión
+                Iniciar sesión
               </router-link>
             </div>
           </div>
@@ -178,20 +186,21 @@ onMounted(() => {
       <DecorativePattern class="top-0 right-0 w-96 h-48" />
 
       <!-- Header -->
-      <div class="flex items-center justify-between mb-6 sm:mb-8">
-        <div class="flex items-center gap-3 sm:gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 sm:mb-8">
+        <div class="flex items-center gap-3 sm:gap-4 min-w-0">
           <LingoLogo class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12" />
-          <div>
+          <div class="min-w-0">
             <h1
               class="font-['Satoshi',sans-serif] text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold text-gray-900"
             >
-              Chat de Voz - Práctica Oral
+              Chat de voz · Práctica oral
             </h1>
             <p class="text-gray-600 text-xs sm:text-sm lg:text-base">
               Conectado como:
               <span class="font-medium text-[#967AFE]">{{ store.user?.name || 'Usuario' }}</span>
-              <span v-if="store.currentRoom" class="ml-2">
-                • Sala: <span class="font-medium text-[#48D19C]">{{ store.currentRoom.name }}</span>
+              <span v-if="store.currentRoom" class="block sm:inline sm:ml-2">
+                <span class="hidden sm:inline">•</span> Sala:
+                <span class="font-medium text-[#48D19C]">{{ store.currentRoom.name }}</span>
               </span>
             </p>
           </div>
@@ -218,7 +227,7 @@ onMounted(() => {
             class="border-[#48D19C] text-[#48D19C] hover:bg-[#48D19C]/10 rounded-xl z-10"
           >
             <Users class="w-4 h-4 mr-2" />
-            Unirse a Sala
+            Unirse a una sala
           </Button>
 
           <Button
@@ -229,16 +238,16 @@ onMounted(() => {
             class="border-orange-200 text-orange-600 hover:bg-orange-50 rounded-xl z-10"
           >
             <LogOut class="w-4 h-4 mr-2" />
-            Salir de Sala
+            Salir de la sala
           </Button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6" style="height: calc(100vh - 200px)">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:h-[calc(100vh-220px)]">
         <!-- Chat Messages - Main Area -->
         <div class="lg:col-span-3 flex flex-col min-h-0">
           <div
-            class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border-0 flex flex-col h-full"
+            class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border-0 flex flex-col h-[70vh] min-h-[420px] lg:h-full lg:min-h-0"
           >
             <!-- Header del Chat -->
             <div
@@ -246,17 +255,14 @@ onMounted(() => {
             >
               <h3 class="font-['Satoshi',sans-serif] flex items-center gap-3 text-lg font-semibold">
                 <LingoCharacter variant="teaching" class="w-6 h-6" />
-                Conversación Grupal
+                Conversación grupal
               </h3>
             </div>
 
             <!-- Contenido del Chat -->
             <div class="flex-1 flex flex-col min-h-0">
               <!-- Messages Area - Scrollable -->
-              <div
-                class="flex-1 overflow-y-auto p-4 min-h-0 messages-area"
-                style="max-height: calc(100vh - 350px)"
-              >
+              <div class="flex-1 overflow-y-auto p-4 min-h-0 messages-area">
                 <div v-if="!store.currentRoom" class="text-center py-12">
                   <div
                     class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-[#967AFE]/20 to-[#48D19C]/20 rounded-full flex items-center justify-center"
@@ -278,7 +284,7 @@ onMounted(() => {
                     "
                     class="mt-4 bg-gradient-to-r from-[#967AFE] to-[#48D19C] text-white font-medium py-2 px-4 rounded-lg hover:opacity-90 transition-opacity"
                   >
-                    Ver Salas Disponibles
+                    Ver salas disponibles
                   </button>
                 </div>
 
@@ -379,13 +385,13 @@ onMounted(() => {
       >
         <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 max-h-[80vh] overflow-y-auto">
           <div class="text-center mb-6">
-            <h3 class="text-xl font-bold text-gray-900 mb-2">Seleccionar o Crear Sala</h3>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Elige o crea una sala</h3>
             <p class="text-gray-600">Únete a una sala existente o crea una nueva</p>
           </div>
 
           <!-- Available Rooms -->
           <div class="mb-6">
-            <h4 class="font-medium text-gray-900 mb-3">Salas Disponibles</h4>
+            <h4 class="font-medium text-gray-900 mb-3">Salas disponibles</h4>
             <div
               v-if="store.availableRooms.length === 0"
               class="text-gray-500 text-sm py-4 text-center"
@@ -409,11 +415,11 @@ onMounted(() => {
 
           <!-- Create New Room -->
           <div class="border-t pt-6">
-            <h4 class="font-medium text-gray-900 mb-3">Crear Nueva Sala</h4>
+            <h4 class="font-medium text-gray-900 mb-3">Crear una sala</h4>
             <form @submit.prevent="handleCreateRoom" class="space-y-4">
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">
-                  Nombre de la Sala
+                  Nombre de la sala
                 </label>
                 <input
                   v-model="newRoomName"
@@ -444,7 +450,7 @@ onMounted(() => {
                   type="submit"
                   class="flex-1 bg-gradient-to-r from-[#967AFE] to-[#48D19C] text-white font-medium py-2 px-4 rounded-lg hover:opacity-90 transition-opacity"
                 >
-                  Crear Sala
+                  Crear sala
                 </button>
                 <button
                   type="button"
@@ -494,7 +500,7 @@ onMounted(() => {
 
 /* Estilos para el área de mensajes */
 .messages-area {
-  min-height: 200px;
+  min-height: 160px;
 }
 
 /* Estilos para el recorder fijo */

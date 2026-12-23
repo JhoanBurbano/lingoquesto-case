@@ -2,7 +2,8 @@ import { defineStore } from 'pinia'
 import { supabase } from '@/lib/supabase'
 import type { ChatState, ChatUser, VoiceMessage, EmojiReaction } from '@/types/voice-chat'
 import { useAuthStore } from './auth'
-import { AudioProcessor, AudioValidator, AudioFormatUtils } from '@/utils/audioUtils'
+import { AudioProcessor, AudioValidator } from '@/utils/audioUtils'
+import { DEMO_PARTICIPANTS, DEMO_ROOMS, demoMessages, isDemoMode } from '@/lib/demo'
 
 function uuid() {
   return crypto.randomUUID?.() ?? Math.random().toString(36).slice(2)
@@ -101,6 +102,22 @@ export const useVoiceChatStore = defineStore('voiceChat', {
 
         console.log('💬 Adding new message:', partial)
 
+        // Demo: el mensaje se queda en el navegador (el audio como blob local)
+        if (isDemoMode()) {
+          const message: VoiceMessage = {
+            id: uuid(),
+            user: this.user,
+            text: partial.text || '',
+            audioUrl: partial.audioUrl || undefined,
+            reactions: [],
+            timestamp: Date.now(),
+            isPlaying: false,
+          }
+          this.messages.push(message)
+          this.activeMessageId = message.id
+          return message
+        }
+
         // Handle audio blob URL conversion and upload to Supabase Storage
         let audioUrl = partial.audioUrl
         if (audioUrl && audioUrl.startsWith('blob:')) {
@@ -116,7 +133,7 @@ export const useVoiceChatStore = defineStore('voiceChat', {
             const { contentType } = AudioValidator.getSupportedFormat(blob.type)
 
             // Upload to Supabase Storage
-            const { data: uploadData, error: uploadError } = await supabase.storage
+            const { error: uploadError } = await supabase.storage
               .from('voice-chat-audio')
               .upload(filePath, blob, {
                 contentType,
@@ -222,6 +239,7 @@ export const useVoiceChatStore = defineStore('voiceChat', {
 
         // Add to local state
         message.reactions.push(reaction)
+        if (isDemoMode()) return true
 
         // Update in Supabase
         const { error } = await supabase
@@ -267,6 +285,7 @@ export const useVoiceChatStore = defineStore('voiceChat', {
         message.reactions = message.reactions.filter(
           (r) => !(r.emoji === emoji && r.userId === userId),
         )
+        if (isDemoMode()) return true
 
         // Update in Supabase
         const { error } = await supabase
@@ -325,6 +344,10 @@ export const useVoiceChatStore = defineStore('voiceChat', {
 
     // Supabase integration methods
     async getAvailableRooms() {
+      if (isDemoMode()) {
+        this.availableRooms = [...DEMO_ROOMS]
+        return this.availableRooms
+      }
       try {
         console.log('🔍 Fetching available rooms...')
         const { data, error } = await supabase
@@ -349,6 +372,19 @@ export const useVoiceChatStore = defineStore('voiceChat', {
     },
 
     async createRoom(name: string, maxParticipants: number = 10) {
+      if (isDemoMode()) {
+        const room = {
+          id: `demo-room-${uuid()}`,
+          name,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          max_participants: maxParticipants,
+          is_active: true,
+        }
+        this.availableRooms = [room, ...this.availableRooms]
+        await this.joinRoom(room.id)
+        return room.id
+      }
       try {
         console.log('🏗️ Creating new room:', name, 'with max participants:', maxParticipants)
 
@@ -382,6 +418,16 @@ export const useVoiceChatStore = defineStore('voiceChat', {
     },
 
     async joinRoom(roomId: string) {
+      if (isDemoMode()) {
+        if (!this.user) this.initializeFromAuth()
+        const room = [...this.availableRooms, ...DEMO_ROOMS].find((r) => r.id === roomId)
+        if (!room || !this.user) return false
+        this.currentRoom = room
+        this.isConnected = true
+        this.participants = [...DEMO_PARTICIPANTS]
+        this.messages = room.id === DEMO_ROOMS[0].id ? demoMessages() : []
+        return true
+      }
       try {
         console.log('🚀 Attempting to join room:', roomId)
 
@@ -488,6 +534,13 @@ export const useVoiceChatStore = defineStore('voiceChat', {
     },
 
     async leaveRoom() {
+      if (isDemoMode()) {
+        this.currentRoom = null
+        this.isConnected = false
+        this.messages = []
+        this.participants = []
+        return
+      }
       try {
         if (this.currentRoom) {
           console.log('👋 Leaving room:', this.currentRoom.name)
@@ -982,7 +1035,7 @@ export const useVoiceChatStore = defineStore('voiceChat', {
     },
 
     // Enhanced cleanup on page unload
-    async _cleanupOnUnload(event: Event) {
+    async _cleanupOnUnload(_event: Event) {
       try {
         console.log('🔄 Page unloading, cleaning up connections...')
 

@@ -27,7 +27,7 @@ const props = withDefaults(
 const attrs = useAttrs()
 
 const gradients: Record<Variant, string> = {
-  primary: 'from-[#967AFE] to-[#48D19C]',
+  primary: 'from-[#7C5CF5] to-[#1F9A6C]',
   secondary: 'from-[#967AFE] to-[#FFAF54]',
   success: 'from-[#48D19C] to-[#9AD0F0]',
   warning: 'from-[#FFAF54] to-[#FBEB6F]',

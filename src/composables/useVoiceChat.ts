@@ -1,4 +1,4 @@
-import { ref, computed, onMounted, onUnmounted, readonly } from 'vue'
+import { ref, computed, onUnmounted, readonly } from 'vue'
 import { supabase } from '@/lib/supabase'
 import type { Database } from '@/lib/supabase'
 
@@ -498,5 +498,6 @@ export function useVoiceChat() {
     leaveRoom,
     getAvailableRooms,
     initializeAudio,
+    updateSpeakingStatus,
   }
 }

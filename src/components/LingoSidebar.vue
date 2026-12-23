@@ -100,7 +100,7 @@ const navigationSections = computed<NavigationSection[]>(() => [
       },
       {
         id: 'oral-practice',
-        label: 'Práctica Oral',
+        label: 'Práctica oral',
         icon: Mic,
         gradient: 'from-[#967AFE] to-[#48D19C]',
         to: '/oral-practice',
@@ -137,19 +137,11 @@ const navigationSections = computed<NavigationSection[]>(() => [
       },
       {
         id: 'case-study',
-        label: 'Case Study',
+        label: 'Caso de estudio',
         icon: FileText,
         gradient: 'from-[#967AFE] to-[#FFAF54]',
         to: '/slides',
         active: isActive('/slides'),
-      },
-      {
-        id: 'responsive-test',
-        label: 'Responsive Test',
-        icon: FileText,
-        gradient: 'from-[#FFAF54] to-[#967AFE]',
-        to: '/responsive-test',
-        active: isActive('/responsive-test'),
       },
     ],
   },
@@ -244,8 +236,14 @@ const showFooterContent = computed(() => {
       :transition="{ delay: 0.1 }"
       class="relative z-10 p-4 border-b border-gray-100"
     >
-      <GradientButton variant="primary" size="sm" :icon="Plus" class="w-full justify-start">
-        Nueva Actividad
+      <GradientButton
+        variant="primary"
+        size="sm"
+        :icon="Plus"
+        class="w-full justify-start"
+        @click="onSectionChange('/activities')"
+      >
+        Nueva actividad
       </GradientButton>
     </div>
 

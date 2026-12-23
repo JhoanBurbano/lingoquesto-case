@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
 
+defineOptions({ name: 'UiSeparator' })
+
 const props = withDefaults(
   defineProps<{
     orientation?: 'horizontal' | 'vertical'

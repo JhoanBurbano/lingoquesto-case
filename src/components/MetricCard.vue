@@ -1,5 +1,7 @@
 <template>
-  <div class="relative bg-white rounded-2xl shadow-lg border border-gray-100 p-6 overflow-hidden">
+  <div
+    class="relative bg-white rounded-2xl shadow-lg border border-gray-100 p-4 sm:p-6 overflow-hidden transition-shadow hover:shadow-xl"
+  >
     <!-- Gradient accent -->
     <div
       v-if="showGradientAccent"
@@ -13,20 +15,22 @@
         <!-- Icon -->
         <div
           v-if="icon"
-          class="w-16 h-16 rounded-2xl flex items-center justify-center text-white mb-4"
+          class="w-11 h-11 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center text-white mb-3 sm:mb-4"
           :class="`bg-gradient-to-r ${gradient}`"
         >
-          <component :is="getIcon(icon)" class="w-8 h-8" />
+          <component :is="getIcon(icon)" class="w-6 h-6 sm:w-8 sm:h-8" aria-hidden="true" />
         </div>
 
         <!-- Title -->
-        <p class="text-sm font-medium text-gray-600 uppercase tracking-wide mb-2">{{ title }}</p>
+        <p class="text-xs sm:text-sm font-medium text-gray-600 uppercase tracking-wide mb-2">
+          {{ title }}
+        </p>
 
         <!-- Main value -->
-        <p class="text-3xl font-bold text-gray-900 mb-1">{{ value }}</p>
+        <p class="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">{{ value }}</p>
 
         <!-- Context text -->
-        <p v-if="context" class="text-sm text-gray-500 mb-1">{{ context }}</p>
+        <p v-if="context" class="text-xs sm:text-sm text-gray-500 mb-1">{{ context }}</p>
 
         <!-- Description -->
         <p v-if="description" class="text-sm text-gray-500">{{ description }}</p>

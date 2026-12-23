@@ -22,7 +22,7 @@
               <LingoLogo class="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12" />
               <div>
                 <h1 class="font-sat-bold text-lg sm:text-xl lg:text-2xl xl:text-3xl text-gray-900">
-                  Dashboard del Profesor
+                  Panel del profesor
                 </h1>
                 <p class="text-gray-600 text-xs sm:text-sm lg:text-base">
                   Gestión avanzada y análisis detallado de estudiantes
@@ -54,7 +54,7 @@
               <span class="hidden sm:inline">Soporte</span>
             </router-link>
 
-            <GradientButton variant="primary" size="sm">
+            <GradientButton variant="primary" size="sm" @click="onNewStudent">
               <template #icon>
                 <Plus class="w-4 h-4" />
               </template>
@@ -70,7 +70,7 @@
           :initial="{ opacity: 0, y: 20 }"
           :enter="{ opacity: 1, y: 0 }"
           :delay="0.1"
-          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8"
+          class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-8"
         >
           <MetricCard
             title="Estudiantes Totales"
@@ -134,7 +134,7 @@
           <StudentsViews
             :students="filteredStudents"
             :viewMode="filters.viewMode"
-            :onStudentClick="(id: string) => (selectedStudent = id)"
+            :onStudentClick="openStudent"
             :selectedStudent="selectedStudent"
           />
         </div>
@@ -146,6 +146,8 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import { Plus } from 'lucide-vue-next'
+import { toast } from 'vue-sonner'
+import { trackEvent } from '@/lib/analytics'
 import StudentsFilters, { type FilterState } from './StudentsFilters.vue'
 import StudentsViews from '@/views/StudentsViews.vue'
 import StudentDetailView from './StudentDetailView.vue'
@@ -191,6 +193,19 @@ const filteredStudents = computed(() => {
 })
 
 const metrics = computed(() => calculateOverallMetrics())
+
+const openStudent = (id: string) => {
+  selectedStudent.value = id
+  trackEvent('student_open')
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// En el demo no hay alta real: se explica en vez de no hacer nada
+const onNewStudent = () => {
+  toast.info('El alta de estudiantes llega en la próxima versión', {
+    description: 'En el demo puedes explorar los 12 estudiantes de ejemplo.',
+  })
+}
 </script>
 
 <style scoped>

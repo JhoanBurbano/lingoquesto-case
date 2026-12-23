@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { supabase } from '../lib/supabase'
-import type { User, Session, AuthError } from '@supabase/supabase-js'
+import type { User, Session } from '@supabase/supabase-js'
 import type { Tables } from '../types/supabase'
+import { DEMO_PROFILE, isDemoMode, setDemoMode } from '../lib/demo'
 
 export interface UserProfile extends Tables<'profiles'> {
   id: string
@@ -59,12 +60,34 @@ const clearSessionFromStorage = () => {
   }
 }
 
+// Traduce errores del proveedor a mensajes en español para la interfaz
+export const friendlyAuthError = (err: unknown): string => {
+  const raw = err instanceof Error ? err.message : String(err ?? '')
+  if (/invalid login credentials/i.test(raw)) return 'Correo o contraseña incorrectos.'
+  if (/email not confirmed/i.test(raw)) return 'Confirma tu correo antes de iniciar sesión.'
+  if (/failed to fetch|network|load failed|fetch/i.test(raw))
+    return 'No pudimos conectar con el servidor. Prueba el demo sin registrarte.'
+  return raw || 'Ocurrió un error inesperado.'
+}
+
+const demoUser = () =>
+  ({
+    id: DEMO_PROFILE.id,
+    email: DEMO_PROFILE.email,
+    aud: 'demo',
+    app_metadata: {},
+    user_metadata: { full_name: DEMO_PROFILE.full_name, role: DEMO_PROFILE.role },
+    created_at: DEMO_PROFILE.created_at,
+  }) as unknown as User
+
 export const useAuthStore = defineStore('auth', () => {
   // State
   const user = ref<User | null>(null)
   const session = ref<Session | null>(null)
   const profile = ref<UserProfile | null>(null)
   const loading = ref(true)
+  // Solo la carga inicial de la sesión; las acciones (login, registro) no tapan la pantalla
+  const initialized = ref(false)
   const error = ref<string | null>(null)
 
   // Computed
@@ -74,12 +97,30 @@ export const useAuthStore = defineStore('auth', () => {
   const isAdmin = computed(() => profile.value?.role === 'admin')
   const userRole = computed(() => profile.value?.role || 'student')
   const displayName = computed(() => profile.value?.full_name || user.value?.email || 'Usuario')
+  const isDemo = ref(false)
+
+  // Entra al demo: sesión local con datos inventados, sin backend
+  const enterDemo = () => {
+    setDemoMode(true)
+    isDemo.value = true
+    user.value = demoUser()
+    session.value = null
+    profile.value = { ...DEMO_PROFILE } as UserProfile
+    error.value = null
+    loading.value = false
+    initialized.value = true
+  }
 
   // Actions
   const initializeAuth = async () => {
     try {
       loading.value = true
       error.value = null
+
+      if (isDemoMode()) {
+        enterDemo()
+        return
+      }
 
       // Try to restore session from storage first
       const storedSession = getSessionFromStorage()
@@ -113,11 +154,12 @@ export const useAuthStore = defineStore('auth', () => {
       console.error('Auth initialization error:', err)
     } finally {
       loading.value = false
+      initialized.value = true
     }
   }
 
   const fetchProfile = async () => {
-    if (!user.value) return
+    if (!user.value || isDemo.value) return
 
     try {
       const { data, error: profileError } = await supabase
@@ -205,7 +247,7 @@ export const useAuthStore = defineStore('auth', () => {
 
       return { success: true, user: data.user }
     } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Error signing up'
+      error.value = friendlyAuthError(err)
       console.error('Sign up error:', err)
       return { success: false, error: error.value }
     } finally {
@@ -234,7 +276,7 @@ export const useAuthStore = defineStore('auth', () => {
 
       return { success: true, user: data.user }
     } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Error signing in'
+      error.value = friendlyAuthError(err)
       console.error('Sign in error:', err)
       return { success: false, error: error.value }
     } finally {
@@ -267,6 +309,15 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   const signOut = async () => {
+    if (isDemo.value) {
+      setDemoMode(false)
+      isDemo.value = false
+      user.value = null
+      session.value = null
+      profile.value = null
+      window.location.href = '/welcome'
+      return
+    }
     try {
       loading.value = true
       error.value = null
@@ -336,7 +387,7 @@ export const useAuthStore = defineStore('auth', () => {
 
       return { success: true }
     } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Error resetting password'
+      error.value = friendlyAuthError(err)
       console.error('Password reset error:', err)
       return { success: false, error: error.value }
     } finally {
@@ -354,6 +405,7 @@ export const useAuthStore = defineStore('auth', () => {
     session,
     profile,
     loading,
+    initialized,
     error,
 
     // Computed
@@ -363,9 +415,11 @@ export const useAuthStore = defineStore('auth', () => {
     isAdmin,
     userRole,
     displayName,
+    isDemo,
 
     // Actions
     initializeAuth,
+    enterDemo,
     fetchProfile,
     signUp,
     signIn,

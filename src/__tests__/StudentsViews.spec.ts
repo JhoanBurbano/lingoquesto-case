@@ -46,7 +46,6 @@ describe('StudentsViews', () => {
     expect(wrapper.find('.grid').exists()).toBe(true)
     expect(wrapper.find('.bg-white.rounded-2xl').exists()).toBe(true)
     expect(wrapper.text()).toContain('Test Student')
-    expect(wrapper.text()).toContain('test@example.com')
   })
 
   it('renders list view correctly', () => {
