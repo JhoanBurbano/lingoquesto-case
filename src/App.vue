@@ -1,7 +1,7 @@
 <template>
   <div id="app">
     <!-- Loading Screen -->
-    <AppLoader v-if="authStore.loading || isRedirecting" :message="loadingMessage" />
+    <AppLoader v-if="!authStore.initialized" message="Inicializando LingoQuesto..." />
 
     <!-- Public Routes (Welcome, Support, Auth) - Sin AppLayout -->
     <div v-else-if="isPublicRoute" class="min-h-screen">
@@ -14,79 +14,39 @@
     </AppLayout>
 
     <!-- Toast Notifications -->
-    <Toaster />
+    <Toaster position="top-center" rich-colors />
+
+    <!-- Medición: Vercel Analytics (sin cookies) y aviso para Clarity -->
+    <Analytics />
+    <ConsentBanner />
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { onMounted, computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { PUBLIC_ROUTES } from './router/guards'
 import { Toaster } from 'vue-sonner'
+import { Analytics } from '@vercel/analytics/vue'
+import ConsentBanner from './components/ConsentBanner.vue'
 import AppLayout from './components/layouts/AppLayout.vue'
 import { AppLoader } from './components'
 import { useAuthStore } from './stores/auth'
 
 const authStore = useAuthStore()
 const route = useRoute()
-const router = useRouter()
 
-// State for redirect handling
-const isRedirecting = ref(false)
+// Rutas públicas: se muestran sin el layout de la app
+const isPublicRoute = computed(() => PUBLIC_ROUTES.includes(route.path))
 
-// Computed properties
-const isPublicRoute = computed(() => {
-  const publicRoutes = [
-    '/welcome',
-    '/support',
-    '/auth/login',
-    '/auth/register',
-    '/auth/forgot-password',
-    '/auth/reset-password',
-    '/auth/callback',
-  ]
-  return publicRoutes.includes(route.path)
-})
-
-const loadingMessage = computed(() => {
-  if (isRedirecting.value) {
-    return 'Redirigiendo...'
-  }
-  return 'Inicializando LingoQuesto...'
-})
-
-// Watch for route changes to handle redirects
-const handleRouteChange = () => {
-  // If user is not authenticated and trying to access protected route
-  if (!authStore.isAuthenticated && !isPublicRoute.value) {
-    isRedirecting.value = true
-    console.log('🔄 Redirecting unauthenticated user to login')
-
-    // Small delay to show loading state
-    setTimeout(() => {
-      router
-        .push({
-          path: '/auth/login',
-          query: { redirect: route.fullPath },
-        })
-        .finally(() => {
-          isRedirecting.value = false
-        })
-    }, 100)
-  }
-}
-
-// Initialize authentication on app start
+// La guarda del router decide las redirecciones; aquí solo se inicializa la sesión.
+// (Antes se redirigía desde aquí antes de que el router resolviera la ruta inicial,
+// y «/» acababa en el login en vez de en la bienvenida.)
 onMounted(async () => {
   try {
     await authStore.initializeAuth()
-
-    // Handle initial route after auth is initialized
-    handleRouteChange()
   } catch (error) {
     console.error('Error initializing auth:', error)
   }
 })
-
-// Watch for route changes
-watch(() => route.path, handleRouteChange)
 </script>

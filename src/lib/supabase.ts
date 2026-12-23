@@ -1,11 +1,12 @@
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from '../types/supabase'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// Sin variables la app sigue funcionando en modo demo; el login real mostrará un error claro.
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://not-configured.supabase.co'
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'not-configured'
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables')
+if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
+  console.warn('Supabase no está configurado: solo funcionará el modo demo.')
 }
 
 export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
@@ -18,8 +19,3 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
 
 // Export Database type for use in other files
 export type { Database }
-
-// Auth state change listener
-supabase.auth.onAuthStateChange((event, session) => {
-  console.log('Auth state changed:', event, session?.user?.id)
-})

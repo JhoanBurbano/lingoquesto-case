@@ -1,5 +1,4 @@
-/* Import Satoshi font */
-@import url('https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;600;700;800;900&display=swap');
+/* Satoshi se carga desde index.html (Fontshare) */
 @import 'tailwindcss';
 @import './responsive.css';
 
@@ -259,4 +258,43 @@ html {
 .font-sat-black {
   font-family: var(--font-family);
   font-weight: 900;
+}
+
+/* Foco visible y coherente con la marca */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-a);
+  outline-offset: 2px;
+}
+
+/* Respeta a quien pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Entrada sutil y corta: nunca deja la pantalla en blanco al grabar */
+@keyframes lq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lq-rise {
+  animation: lq-rise 0.35s ease-out both;
+}
+.lq-rise-1 {
+  animation-delay: 0.06s;
+}
+.lq-rise-2 {
+  animation-delay: 0.12s;
 }

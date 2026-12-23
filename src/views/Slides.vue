@@ -22,7 +22,7 @@
           class="border-gray-300 hover:bg-gray-50 z-10"
         >
           <Home class="w-4 h-4 mr-2" />
-          Volver al Inicio
+          Volver al inicio
         </Button>
       </div>
 
@@ -74,7 +74,7 @@
             <Badge
               class="mb-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white border-0 text-lg px-6 py-2"
             >
-              Prueba Técnica - Frontend Developer Senior
+              Prueba técnica · Frontend Developer Senior
             </Badge>
             <h2 class="text-5xl font-bold text-gray-900 mb-4">LingoQuesto Design System</h2>
             <p class="text-xl text-gray-600 max-w-2xl mx-auto">

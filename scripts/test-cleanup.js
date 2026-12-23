@@ -34,7 +34,7 @@ async function testCleanupFunctionality() {
     // Test 1: Check if cleanup functions exist
     console.log('📋 Test 1: Verifying cleanup functions...')
 
-    const { data: functions, error: functionsError } = await supabase.rpc(
+    const { error: functionsError } = await supabase.rpc(
       'cleanup_orphaned_connections',
     )
 

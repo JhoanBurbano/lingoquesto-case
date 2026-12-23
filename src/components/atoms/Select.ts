@@ -232,7 +232,7 @@ export const SelectSeparator = defineComponent({
 
 export const SelectScrollUpButton = defineComponent({
   name: 'SelectScrollUpButton',
-  setup(_, { slots, attrs }) {
+  setup(_, { attrs }) {
     return () =>
       h(
         SelectScrollUpButtonPrimitive,
@@ -248,7 +248,7 @@ export const SelectScrollUpButton = defineComponent({
 
 export const SelectScrollDownButton = defineComponent({
   name: 'SelectScrollDownButton',
-  setup(_, { slots, attrs }) {
+  setup(_, { attrs }) {
     return () =>
       h(
         SelectScrollDownButtonPrimitive,

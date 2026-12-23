@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
+import { ref } from 'vue'
 import { createPinia, setActivePinia } from 'pinia'
 import VoiceChatRoom from '../../components/VoiceChat/VoiceChatRoom.vue'
+import { useVoiceChat } from '@/composables/useVoiceChat'
 
 // Mock the useVoiceChat composable
 vi.mock('@/composables/useVoiceChat', () => ({
@@ -30,27 +32,23 @@ describe('VoiceChatRoom', () => {
 
     // Mock useVoiceChat
     mockUseVoiceChat = {
-      state: {
-        value: {
-          isConnected: false,
-          isSpeaking: false,
-          audioLevel: 0,
-          participants: [],
-          currentRoom: null,
-          error: null,
-        },
-      },
-      participantCount: { value: 0 },
-      isRoomFull: { value: false },
+      state: ref<any>({
+        isConnected: false,
+        isSpeaking: false,
+        audioLevel: 0,
+        participants: [],
+        currentRoom: null,
+        error: null,
+      }),
+      participantCount: ref(0),
+      isRoomFull: ref(false),
       createRoom: vi.fn(),
       joinRoom: vi.fn(),
       leaveRoom: vi.fn(),
       getAvailableRooms: vi.fn(),
     }
 
-    vi.mocked(vi.importMock('@/composables/useVoiceChat')).useVoiceChat.mockReturnValue(
-      mockUseVoiceChat,
-    )
+    vi.mocked(useVoiceChat).mockReturnValue(mockUseVoiceChat as any)
   })
 
   describe('rendering', () => {
@@ -304,11 +302,11 @@ describe('VoiceChatRoom', () => {
       expect(joinButtonDisabled.attributes('disabled')).toBeDefined()
     })
 
-    it('should have proper form labels and placeholders', () => {
+    it('should have proper form labels and placeholders', async () => {
       const wrapper = mount(VoiceChatRoom)
 
       // Open modal
-      wrapper.find('.btn-primary').trigger('click')
+      await wrapper.find('.btn-primary').trigger('click')
 
       const nameInput = wrapper.find('input[placeholder="Room name"]')
       const participantsInput = wrapper.find('input[placeholder="Max participants"]')

@@ -20,7 +20,7 @@ export interface UseVoiceRecorderResult {
 }
 
 export function useVoiceRecorder(options: UseVoiceRecorderOptions = {}): UseVoiceRecorderResult {
-  const { 
+  const {
     minDurationSec = 1.0,
     maxDurationSec = 30,
     silenceThreshold = 0.001,
@@ -29,7 +29,7 @@ export function useVoiceRecorder(options: UseVoiceRecorderOptions = {}): UseVoic
       'audio/webm',
       'audio/ogg;codecs=opus',
       'audio/mp4;codecs=mp4a.40.2', // Safari fallback
-    ] 
+    ],
   } = options
 
   const isRecording = ref(false)
@@ -46,7 +46,8 @@ export function useVoiceRecorder(options: UseVoiceRecorderOptions = {}): UseVoic
   function pickMimeType(): string | undefined {
     if (typeof window === 'undefined' || typeof MediaRecorder === 'undefined') return undefined
     const ctor = MediaRecorder as unknown as { isTypeSupported?: (type: string) => boolean }
-    const isSupported = (type: string) => typeof ctor.isTypeSupported === 'function' ? !!ctor.isTypeSupported(type) : false
+    const isSupported = (type: string) =>
+      typeof ctor.isTypeSupported === 'function' ? !!ctor.isTypeSupported(type) : false
     for (const t of mimeCandidates) {
       try {
         if (isSupported(t)) return t
@@ -127,7 +128,7 @@ export function useVoiceRecorder(options: UseVoiceRecorderOptions = {}): UseVoic
             resolve(null)
             return
           }
-        } catch (err) {
+        } catch {
           // If validation step fails unexpectedly, mark as invalid to be safe
           error.value = 'Failed to validate audio.'
           toast.error('Failed to validate audio.')
@@ -148,7 +149,11 @@ export function useVoiceRecorder(options: UseVoiceRecorderOptions = {}): UseVoic
 
       if (mr.state !== 'inactive') {
         mr.onstop = finalize
-        try { mr.stop() } catch { finalize() }
+        try {
+          mr.stop()
+        } catch {
+          finalize()
+        }
       } else {
         finalize()
       }
@@ -171,7 +176,7 @@ export function useVoiceRecorder(options: UseVoiceRecorderOptions = {}): UseVoic
   function cleanupStream() {
     mediaRecorder.value = null
     if (stream.value) {
-      stream.value.getTracks().forEach(t => t.stop())
+      stream.value.getTracks().forEach((t) => t.stop())
       stream.value = null
     }
   }
@@ -193,7 +198,8 @@ export function useVoiceRecorder(options: UseVoiceRecorderOptions = {}): UseVoic
       const arrayBuffer = await audioBlob.arrayBuffer()
       type AudioContextCtor = new () => AudioContext
       const Ctor: AudioContextCtor | undefined =
-        window.AudioContext ?? (window as unknown as { webkitAudioContext?: AudioContextCtor }).webkitAudioContext
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: AudioContextCtor }).webkitAudioContext
       if (!Ctor) {
         console.error('AudioContext is not supported in this environment')
         return false

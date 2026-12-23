@@ -86,17 +86,6 @@ VITE_ENABLE_LOGGING=true
   }
 }
 
-// Validate Supabase URL format
-function validateSupabaseUrl(url) {
-  const urlPattern = /^https:\/\/[a-zA-Z0-9-]+\.supabase\.co$/
-  return urlPattern.test(url)
-}
-
-// Validate Supabase key format
-function validateSupabaseKey(key) {
-  const keyPattern = /^eyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+$/
-  return keyPattern.test(key)
-}
 
 // Run setup
 setupEnvironment()

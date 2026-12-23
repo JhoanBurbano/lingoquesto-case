@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import LingoSidebar from '@/components/LingoSidebar.vue'
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
+import LingoLogo from '@/components/atoms/LingoLogo.vue'
+import { trackEvent } from '@/lib/analytics'
 import { provideSidebar } from '@/composables/useSidebar'
 import { useAuthStore } from '@/stores/auth'
 
@@ -9,15 +11,28 @@ import { Menu, X, ChevronRight, ChevronLeft, LogOut, User } from 'lucide-vue-nex
 import Button from '@/components/atoms/Button.vue'
 
 const authStore = useAuthStore()
+const route = useRoute()
+
+// Título de la sección actual, tomado de la ruta
+const pageTitle = computed(
+  () => (route.meta?.title as string) || (route.meta?.sectionName as string) || 'LingoQuesto',
+)
+
+const roleLabels: Record<string, string> = {
+  teacher: 'Profesor/a',
+  student: 'Estudiante',
+  admin: 'Administración',
+}
+const roleLabel = computed(() => roleLabels[authStore.userRole] ?? authStore.userRole)
 
 const isCollapsed = ref(false)
 const currentSection = ref('dashboard')
 const isMobileSidebarOpen = ref(false)
 
-// Mobile detection
-const isMobileWorking = computed(() => {
-  return typeof window !== 'undefined' && window.innerWidth < 768
-})
+// Detección de móvil, reactiva al cambiar el tamaño de la ventana
+const viewportWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1024)
+const onResize = () => (viewportWidth.value = window.innerWidth)
+const isMobileWorking = computed(() => viewportWidth.value < 768)
 
 // Provide sidebar context for all routed views
 const sidebar = provideSidebar({ initialSection: currentSection.value })
@@ -49,6 +64,7 @@ function handleSectionChange(section: string) {
 
 // Handle logout
 async function handleLogout() {
+  trackEvent('logout', { demo: authStore.isDemo })
   try {
     await authStore.signOut()
     // Router will automatically redirect to login due to auth guard
@@ -78,10 +94,12 @@ function handleOutsideClick(event: Event) {
 // Lifecycle
 onMounted(() => {
   document.addEventListener('click', handleOutsideClick)
+  window.addEventListener('resize', onResize, { passive: true })
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', handleOutsideClick)
+  window.removeEventListener('resize', onResize)
 })
 
 // Computed classes
@@ -182,19 +200,20 @@ watch(isMobileWorking, (newIsMobile) => {
           </Button>
 
           <div class="flex items-center gap-2">
-            <div
-              class="w-8 h-8 bg-gradient-to-r from-[#967AFE] to-[#48D19C] rounded-lg flex items-center justify-center"
-            >
-              <span class="text-white font-bold text-sm">LQ</span>
-            </div>
+            <LingoLogo class-name="w-8 h-8" />
             <span class="font-semibold text-gray-900">LingoQuesto</span>
+            <span
+              v-if="authStore.isDemo"
+              class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"
+              >Demo</span
+            >
           </div>
 
           <!-- User Menu (Mobile) - Solo mostrar si está autenticado -->
           <div class="flex items-center gap-2">
             <div class="flex items-center gap-2 text-sm text-gray-600">
-              <User class="w-4 h-4" />
-              <span>{{ authStore.displayName }}</span>
+              <User class="w-4 h-4" aria-hidden="true" />
+              <span class="hidden sm:inline">{{ authStore.displayName }}</span>
             </div>
             <Button
               variant="ghost"
@@ -202,8 +221,9 @@ watch(isMobileWorking, (newIsMobile) => {
               @click="handleLogout"
               class="p-2 hover:bg-red-50 text-gray-600 hover:text-red-600"
               title="Cerrar sesión"
+              aria-label="Cerrar sesión"
             >
-              <LogOut class="w-4 h-4" />
+              <LogOut class="w-4 h-4" aria-hidden="true" />
             </Button>
           </div>
         </div>
@@ -216,7 +236,13 @@ watch(isMobileWorking, (newIsMobile) => {
       >
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <h1 class="text-xl font-semibold text-gray-900">{{ currentSection }}</h1>
+            <p class="text-xl font-semibold text-gray-900">{{ pageTitle }}</p>
+            <span
+              v-if="authStore.isDemo"
+              class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-100 text-amber-800"
+              title="Sesión de demostración: los datos son de ejemplo"
+              >Demo · datos de ejemplo</span
+            >
           </div>
 
           <!-- User Menu (Desktop) - Solo mostrar si está autenticado -->
@@ -231,7 +257,7 @@ watch(isMobileWorking, (newIsMobile) => {
               </div>
               <div class="hidden md:block">
                 <p class="font-medium text-gray-900">{{ authStore.displayName }}</p>
-                <p class="text-xs text-gray-500 capitalize">{{ authStore.userRole }}</p>
+                <p class="text-xs text-gray-500">{{ roleLabel }}</p>
               </div>
             </div>
             <Button

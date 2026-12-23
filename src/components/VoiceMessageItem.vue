@@ -12,6 +12,14 @@
             </span>
           </div>
 
+          <p
+            v-if="message.text"
+            class="text-sm leading-snug"
+            :class="isOwn ? 'text-white' : 'text-gray-800'"
+          >
+            {{ message.text }}
+          </p>
+
           <div v-if="message.audioUrl" class="flex items-start space-x-2">
             <button
               @click="handlePlayPause"

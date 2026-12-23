@@ -136,7 +136,7 @@ async function setupStorage() {
         } else {
           console.log('⚠️  Public URL returned status:', response.status)
         }
-      } catch (fetchError) {
+      } catch {
         console.log('⚠️  Could not verify public URL accessibility')
       }
 

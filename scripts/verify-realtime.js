@@ -34,7 +34,7 @@ async function verifyRealtimeFunctionality() {
     // Test 1: Check if we can create a real-time channel
     console.log('📋 Test 1: Testing real-time channel creation...')
 
-    const channel = supabase.channel('test-channel')
+    supabase.channel('test-channel')
     console.log('✅ Real-time channel created successfully')
 
     // Test 2: Check if we can subscribe to voice_messages changes
@@ -137,7 +137,7 @@ async function verifyRealtimeFunctionality() {
 
     try {
       // Try to check if real-time is enabled by looking at the publication
-      const { data: publicationData, error: pubError } = await supabase.rpc('get_room_stats', {
+      const { error: pubError } = await supabase.rpc('get_room_stats', {
         room_id: rooms?.[0]?.id || '00000000-0000-0000-0000-000000000000',
       })
 
@@ -146,7 +146,7 @@ async function verifyRealtimeFunctionality() {
       } else {
         console.log('✅ Room stats function working (indicates good database setup)')
       }
-    } catch (error) {
+    } catch {
       console.log('ℹ️  Room stats function not available (this is normal)')
     }
 

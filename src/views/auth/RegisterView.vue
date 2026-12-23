@@ -275,7 +275,7 @@
                 </svg>
                 Creando cuenta...
               </span>
-              <span v-else>Crear Cuenta</span>
+              <span v-else>Crear cuenta</span>
             </button>
           </form>
 
@@ -353,6 +353,7 @@
 </template>
 
 <script setup lang="ts">
+import { trackEvent } from '@/lib/analytics'
 import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
@@ -404,6 +405,7 @@ const handleRegister = async () => {
     loading.value = true
     error.value = ''
 
+    trackEvent('signup_submit', { role: form.role })
     const result = await authStore.signUp(form.email, form.password, form.fullName, form.role)
 
     if (result.success) {

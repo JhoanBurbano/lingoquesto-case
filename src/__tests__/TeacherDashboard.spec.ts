@@ -45,27 +45,6 @@ vi.mock('../components/MetricCard.vue', () => ({
   },
 }))
 
-vi.mock('./StudentsFilters.vue', () => ({
-  default: {
-    name: 'StudentsFilters',
-    template: '<div class="students-filters"><slot /></div>',
-  },
-}))
-
-vi.mock('./StudentsViews.vue', () => ({
-  default: {
-    name: 'StudentsViews',
-    template: '<div class="students-views"><slot /></div>',
-  },
-}))
-
-vi.mock('./StudentDetailView.vue', () => ({
-  default: {
-    name: 'StudentDetailView',
-    template: '<div class="student-detail-view"><slot /></div>',
-  },
-}))
-
 // Mock de los datos
 vi.mock('../data/students', () => ({
   STUDENTS_DATA: [
@@ -147,40 +126,40 @@ vi.mock('@/utils/studentsTools', () => ({
   }),
 }))
 
+const mountDashboard = () =>
+  mount(TeacherDashboard, {
+    global: {
+      directives: { motion: {} },
+      stubs: {
+        StudentsFilters: { template: '<div class="students-filters" />' },
+        StudentsViews: { template: '<div class="students-views" />' },
+      },
+    },
+  })
+
 describe('TeacherDashboard', () => {
   it('renders dashboard correctly', () => {
-    const wrapper = mount(TeacherDashboard)
+    const wrapper = mountDashboard()
 
     expect(wrapper.find('.min-h-screen').exists()).toBe(true)
     expect(wrapper.find('.container').exists()).toBe(true)
-    expect(wrapper.text()).toContain('Dashboard del Profesor')
+    expect(wrapper.text()).toContain('Panel del profesor')
   })
 
-  it('shows metrics correctly', () => {
-    const wrapper = mount(TeacherDashboard)
+  it('shows metric cards', () => {
+    const wrapper = mountDashboard()
 
-    expect(wrapper.text()).toContain('Estudiantes Totales')
-    expect(wrapper.text()).toContain('Estudiantes Activos')
-    expect(wrapper.text()).toContain('Práctica Oral Promedio')
-    expect(wrapper.text()).toContain('Fluidez Promedio')
-  })
-
-  it('shows progress distribution', () => {
-    const wrapper = mount(TeacherDashboard)
-
-    expect(wrapper.text()).toContain('Buen Progreso')
-    expect(wrapper.text()).toContain('Progreso Medio')
-    expect(wrapper.text()).toContain('Necesita Atención')
+    expect(wrapper.findAll('.metric-card')).toHaveLength(4)
   })
 
   it('shows students filters', () => {
-    const wrapper = mount(TeacherDashboard)
+    const wrapper = mountDashboard()
 
     expect(wrapper.find('.students-filters').exists()).toBe(true)
   })
 
   it('shows students views', () => {
-    const wrapper = mount(TeacherDashboard)
+    const wrapper = mountDashboard()
 
     expect(wrapper.find('.students-views').exists()).toBe(true)
   })

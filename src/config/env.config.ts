@@ -31,10 +31,11 @@ function validateEnvVars(): void {
   const missingVars = requiredVars.filter((varName) => !import.meta.env[varName])
 
   if (missingVars.length > 0) {
-    throw new Error(
+    console.warn(
       `Missing required environment variables: ${missingVars.join(', ')}\n` +
         'Please check your .env.local file and ensure all required variables are set.',
     )
+    return
   }
 }
 
@@ -46,8 +47,8 @@ function parseEnvVars(): EnvConfig {
 
   return {
     supabase: {
-      url: import.meta.env.VITE_SUPABASE_URL,
-      anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+      url: import.meta.env.VITE_SUPABASE_URL || '',
+      anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || '',
     },
     voiceChat: {
       maxParticipants: parseInt(import.meta.env.VITE_VOICE_CHAT_MAX_PARTICIPANTS || '20', 10),
@@ -117,19 +118,4 @@ export const logEnvConfig = (): void => {
 // Auto-log configuration in development
 if (isDevelopment()) {
   logEnvConfig()
-}
-
-// Validate Supabase configuration on startup
-console.log('🔍 Validating Supabase configuration...')
-try {
-  const supabaseConfig = getSupabaseConfig()
-  if (supabaseConfig.url && supabaseConfig.anonKey) {
-    console.log('✅ Supabase configuration validated successfully')
-    console.log('🌐 URL format:', supabaseConfig.url.includes('supabase.co') ? 'Valid' : 'Invalid')
-    console.log('🔑 Key format:', supabaseConfig.anonKey.startsWith('eyJ') ? 'Valid' : 'Invalid')
-  } else {
-    console.error('❌ Supabase configuration incomplete')
-  }
-} catch (error) {
-  console.error('❌ Supabase configuration validation failed:', error)
 }

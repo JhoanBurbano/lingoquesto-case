@@ -1,6 +1,18 @@
 import type { NavigationGuardNext, RouteLocationNormalized } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 
+// Rutas que no requieren sesión
+export const PUBLIC_ROUTES = [
+  '/welcome',
+  '/demo',
+  '/support',
+  '/auth/login',
+  '/auth/register',
+  '/auth/forgot-password',
+  '/auth/reset-password',
+  '/auth/callback',
+]
+
 export interface RouteMeta {
   requiresAuth?: boolean
   allowedRoles?: ('teacher' | 'student' | 'admin')[]
@@ -14,10 +26,10 @@ export const authGuard = async (
   const authStore = useAuthStore()
 
   // Wait for auth store to initialize
-  if (authStore.loading) {
+  if (!authStore.initialized) {
     await new Promise<void>((resolve) => {
-      const unwatch = authStore.$subscribe((mutation, state) => {
-        if (!state.loading) {
+      const unwatch = authStore.$subscribe((_mutation, state) => {
+        if (state.initialized) {
           unwatch()
           resolve()
         }
@@ -25,33 +37,20 @@ export const authGuard = async (
     })
   }
 
-  // Define public routes that don't require authentication
-  const publicRoutes = [
-    '/welcome',
-    '/support',
-    '/auth/login',
-    '/auth/register',
-    '/auth/forgot-password',
-    '/auth/reset-password',
-    '/auth/callback',
-  ]
-
   // Check if the target route is public
-  const isPublicRoute = publicRoutes.includes(to.path)
+  const isPublicRoute = PUBLIC_ROUTES.includes(to.path)
 
   // Check if user is authenticated
   const isAuthenticated = authStore.isAuthenticated
 
   // If user is authenticated and trying to access auth pages, redirect to dashboard
   if (isAuthenticated && to.path.startsWith('/auth/')) {
-    console.log('🔄 Authenticated user accessing auth page, redirecting to dashboard')
     next('/dashboard')
     return
   }
 
   // If user is not authenticated and trying to access protected route
   if (!isAuthenticated && !isPublicRoute) {
-    console.log('🔒 Unauthenticated user accessing protected route, redirecting to login')
     // Store the intended destination for after login
     next({
       path: '/auth/login',
@@ -68,9 +67,6 @@ export const authGuard = async (
       const userRole = authStore.userRole
 
       if (!allowedRoles.includes(userRole)) {
-        console.log(
-          `🚫 User role '${userRole}' not allowed for route '${to.path}', redirecting to dashboard`,
-        )
         next('/dashboard')
         return
       }
@@ -78,7 +74,6 @@ export const authGuard = async (
   }
 
   // Allow navigation
-  console.log('✅ Navigation allowed:', to.path)
   next()
 }
 
