@@ -24,7 +24,10 @@ Producción: https://lingoquesto-case.vercel.app
 | `/demo` | Activa el demo y abre `/dashboard` | pública |
 | `/demo?to=/oral-practice` | Activa el demo y abre la ruta indicada | pública |
 | `/auth/login` | Login, con el atajo «¿Vienes a ver el demo?» | pública |
-| `/auth/register` | Registro (necesita el backend real) | pública |
+| `/auth/register` | Registro: avisa antes del formulario de que las cuentas reales están en pausa y ofrece el demo | pública |
+| `/privacidad` | Qué se guarda y qué se mide; permite cambiar el consentimiento de Clarity | pública |
+| `/terminos` | Condiciones de uso del demo | pública |
+| cualquier otra ruta | Página 404 propia con salida al demo y al inicio | pública |
 | `/support` | Soporte (en el demo el formulario no envía mensajes y lo dice) | pública |
 | `/dashboard` | Panel del profesor: métricas, filtros y 12 estudiantes | demo |
 | `/dashboard` → clic en un estudiante | Ficha del estudiante: sesiones, pronunciación y grabaciones | demo |

@@ -128,34 +128,9 @@
               <GradientButton @click="handleBackToDashboard" class="px-8 py-3 text-lg">
                 <span class="flex flex-row gap-2 items-center">
                   <ArrowLeft class="w-5 h-5 mr-2" />
-                  Volver al Dashboard
+                  Volver al panel
                 </span>
               </GradientButton>
-            </div>
-
-            <!-- Progress Indicator -->
-            <div
-              v-motion
-              :initial="{ scaleX: 0 }"
-              :enter="{ scaleX: 1 }"
-              :transition="{ duration: 1, delay: 1.6 }"
-              class="mt-8 pt-6 border-t border-gray-200"
-            >
-              <div class="flex items-center justify-center gap-3 text-sm text-gray-500">
-                <div class="flex gap-1">
-                  <div
-                    v-for="i in 3"
-                    :key="i"
-                    v-motion
-                    :initial="{ scale: 0 }"
-                    :enter="{ scale: 1 }"
-                    :transition="{ delay: 1.8 + i * 0.1 }"
-                    class="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"
-                  />
-                  <div v-for="i in 2" :key="'k' + i" class="w-2 h-2 bg-gray-300 rounded-full" />
-                </div>
-                <span>60% completado</span>
-              </div>
             </div>
           </Card>
         </div>
@@ -173,14 +148,14 @@
             @click="handleBackToDashboard"
             class="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
           >
-            Dashboard Principal
+            panel principal
           </button>
           o el
           <button
             @click="() => setCurrentSection('oral-practice')"
             class="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
           >
-            Chat de Voz
+            práctica oral
           </button>
         </p>
       </div>

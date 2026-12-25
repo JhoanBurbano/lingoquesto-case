@@ -152,30 +152,18 @@ onMounted(async () => {
               >
                 <span class="text-white text-xl font-bold">🔒</span>
               </div>
-              <h3 class="text-lg font-semibold text-gray-800 mb-2">Autenticación Requerida</h3>
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">Entra para practicar</h3>
               <p class="text-gray-600 mb-6">
-                Para acceder al chat de voz, necesitas iniciar sesión en tu cuenta de LingoQuesto.
+                La práctica oral se prueba en el demo, sin registrarte y con una sala de ejemplo.
               </p>
               <router-link
-                to="/auth/login"
+                to="/demo?to=/oral-practice"
                 class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white font-medium rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all transform hover:scale-105 shadow-lg"
               >
                 <Mic2 class="w-4 h-4 mr-2" />
-                Iniciar sesión
+                Entrar al demo
               </router-link>
             </div>
-          </div>
-
-          <div class="mt-6 text-center">
-            <p class="text-xs text-gray-500">
-              ¿No tienes cuenta?
-              <router-link
-                to="/auth/register"
-                class="text-purple-600 hover:text-purple-700 underline"
-              >
-                Regístrate aquí
-              </router-link>
-            </p>
           </div>
         </div>
       </div>

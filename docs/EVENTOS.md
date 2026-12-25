@@ -21,7 +21,7 @@ Se envían con `trackEvent()` (`src/lib/analytics.ts`). Las propiedades no inclu
 
 | Evento | Cuándo se dispara | Propiedades | Para qué sirve |
 |---|---|---|---|
-| `demo_start` | Alguien entra al demo | `from`: `welcome` \| `login` | Saber si el caso convierte visitas en recorridos |
+| `demo_start` | Alguien entra al demo | `from`: `welcome` \| `login` \| `register` \| `link` (enlace directo a `/demo`, también desde la 404 y las páginas legales) | Activación (KPI 2) |
 | `case_study_open` | Abre el caso de estudio desde la bienvenida | `from` | Interés en el proceso vs. en el producto |
 | `login_submit` | Envía el formulario de login | — | Uso del login real |
 | `login_error` | El login falla | — | Detectar fallos del backend |
@@ -31,10 +31,13 @@ Se envían con `trackEvent()` (`src/lib/analytics.ts`). Las propiedades no inclu
 | `oral_message_send` | Envía un mensaje de voz | `demo` | Feature clave del producto |
 | `support_contact` | Envía el formulario de soporte | `demo` | Necesidad de ayuda |
 | `logout` | Cierra sesión | `demo` | Fin del recorrido |
-| `consent_set` | Responde al aviso de Clarity | `value`: `granted` \| `denied` | Tasa de aceptación |
+| `consent_set` | Responde al aviso de Clarity o cambia su elección en `/privacidad` | `value`: `granted` \| `denied` | Tasa de aceptación |
+| `page_not_found` | Se abre una ruta que no existe (404) | `path`: la ruta, sin parámetros, hasta 120 caracteres | Detectar enlaces rotos (guardarraíl) |
 
-## Embudo sugerido
+## Embudo y KPIs
 
-`/welcome` (vista) → `demo_start` → `student_open` → `oral_room_join` → `oral_message_send`.
+`/welcome` (vista) → `demo_start` → `oral_room_join` o `student_open` → `oral_message_send`.
+
+La North Star, las fórmulas de cada KPI y los guardarraíles están en [`docs/KPIS.md`](./KPIS.md).
 
 Los eventos personalizados de Vercel Analytics requieren el plan Pro o superior, que es el del equipo actual.

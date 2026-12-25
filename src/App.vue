@@ -23,21 +23,24 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, computed } from 'vue'
+import { onMounted, computed, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
-import { PUBLIC_ROUTES } from './router/guards'
+import { isPublicPath } from './router/guards'
 import { Toaster } from 'vue-sonner'
 import { Analytics } from '@vercel/analytics/vue'
 import ConsentBanner from './components/ConsentBanner.vue'
-import AppLayout from './components/layouts/AppLayout.vue'
-import { AppLoader } from './components'
+import AppLoader from './components/AppLoader.vue'
 import { useAuthStore } from './stores/auth'
+
+// El layout de la app (sidebar, cabecera, componentes de UI) solo se descarga al entrar;
+// las páginas públicas (bienvenida, login, legales, 404) no lo necesitan.
+const AppLayout = defineAsyncComponent(() => import('./components/layouts/AppLayout.vue'))
 
 const authStore = useAuthStore()
 const route = useRoute()
 
 // Rutas públicas: se muestran sin el layout de la app
-const isPublicRoute = computed(() => PUBLIC_ROUTES.includes(route.path))
+const isPublicRoute = computed(() => isPublicPath(route.path, route.meta))
 
 // La guarda del router decide las redirecciones; aquí solo se inicializa la sesión.
 // (Antes se redirigía desde aquí antes de que el router resolviera la ruta inicial,

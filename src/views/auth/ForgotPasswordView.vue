@@ -58,6 +58,11 @@
           </div>
           <h1 class="text-3xl font-bold text-gray-800 mb-2">¿Olvidaste tu contraseña?</h1>
           <p class="text-gray-600">No te preocupes, te ayudaremos a recuperarla</p>
+          <p role="note" class="mt-3 text-sm text-gray-600">
+            Las cuentas reales están en pausa en esta versión de muestra, así que no llegará ningún
+            correo.
+            <router-link to="/demo" class="font-medium text-purple-700 underline">Entrar al demo</router-link>
+          </p>
         </div>
 
         <!-- Forgot Password Form -->

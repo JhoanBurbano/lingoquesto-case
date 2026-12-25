@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /dashboard
+Disallow: /oral-practice
+Disallow: /voice-chat
+
+Sitemap: https://lingoquesto-case.vercel.app/sitemap.xml

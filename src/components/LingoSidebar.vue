@@ -61,7 +61,7 @@ const navigationSections = computed<NavigationSection[]>(() => [
     items: [
       {
         id: 'dashboard',
-        label: 'Dashboard',
+        label: 'Panel',
         icon: Home,
         gradient: 'from-[#967AFE] to-[#48D19C]',
         to: '/dashboard',
@@ -71,7 +71,6 @@ const navigationSections = computed<NavigationSection[]>(() => [
         id: 'students',
         label: 'Estudiantes',
         icon: Users,
-        badge: 12,
         gradient: 'from-[#48D19C] to-[#9AD0F0]',
         to: '/students',
         active: isActive('/students'),
@@ -80,7 +79,6 @@ const navigationSections = computed<NavigationSection[]>(() => [
         id: 'activities',
         label: 'Actividades',
         icon: BookOpen,
-        badge: 3,
         gradient: 'from-[#FFAF54] to-[#FBEB6F]',
         to: '/activities',
         active: isActive('/activities'),

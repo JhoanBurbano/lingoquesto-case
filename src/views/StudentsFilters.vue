@@ -6,7 +6,7 @@
         <Users class="w-5 h-5 text-[#967AFE]" />
         <div>
           <h3 class="font-['Satoshi',sans-serif] font-semibold text-gray-900">
-            Gestión de Estudiantes
+            Gestión de estudiantes
           </h3>
           <p class="text-sm text-gray-600">
             Mostrando {{ filteredCount }} de {{ totalStudents }} estudiantes
@@ -88,7 +88,7 @@
           ]"
         >
           <TrendingUp class="w-3 h-3" />
-          Necesitan Atención
+          Necesitan atención
         </Button>
       </div>
     </div>
@@ -105,7 +105,7 @@
               class="flex items-center gap-2 rounded-xl border-gray-200"
             >
               <SlidersHorizontal class="w-4 h-4" />
-              Filtros Avanzados
+              Filtros avanzados
               <ChevronDown
                 class="w-3 h-3 transition-transform"
                 :class="{ 'rotate-180': isAdvancedOpen }"
@@ -116,7 +116,7 @@
             <div class="space-y-6">
               <div>
                 <h4 class="font-['Satoshi',sans-serif] font-semibold text-gray-900 mb-3">
-                  Filtros Avanzados
+                  Filtros avanzados
                 </h4>
               </div>
 

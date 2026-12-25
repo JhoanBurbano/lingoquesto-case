@@ -150,7 +150,7 @@ function calculateProgressStatus(
       status: 'needs-attention',
       color: 'bg-red-500',
       textColor: 'text-red-600',
-      label: 'Necesita Atención',
+      label: 'Necesita atención',
     }
   }
 }
