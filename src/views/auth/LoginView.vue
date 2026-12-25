@@ -33,7 +33,8 @@
         >
           <p class="font-sat-bold text-gray-900">¿Vienes a ver el demo?</p>
           <p class="text-sm text-gray-600 mb-3">
-            Entra sin registrarte. Verás la app por dentro con datos de ejemplo.
+            Entra sin registrarte. Verás la app por dentro con datos de ejemplo. Las cuentas reales
+            están en pausa en esta versión de muestra.
           </p>
           <button
             type="button"

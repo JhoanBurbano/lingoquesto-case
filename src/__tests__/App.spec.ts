@@ -54,4 +54,19 @@ describe('Entrada y modo demo', () => {
     const { auth } = await setup()
     expect(auth.isDemo).toBe(true)
   })
+
+  it('una ruta desconocida muestra la 404 propia sin pedir sesión', async () => {
+    const { router } = await setup()
+    await router.push('/no-existe')
+    expect(router.currentRoute.value.name).toBe('not-found')
+    expect(router.currentRoute.value.path).toBe('/no-existe')
+  })
+
+  it('privacidad y condiciones son públicas', async () => {
+    const { router } = await setup()
+    await router.push('/privacidad')
+    expect(router.currentRoute.value.path).toBe('/privacidad')
+    await router.push('/terminos')
+    expect(router.currentRoute.value.path).toBe('/terminos')
+  })
 })

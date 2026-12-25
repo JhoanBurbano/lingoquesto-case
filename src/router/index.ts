@@ -10,7 +10,6 @@ const OralPractice = () => import('../views/OralPractice.vue')
 const ComingSoon = () => import('../views/ComingSoon.vue')
 const HeroBanner = () => import('../views/HeroBanner.vue')
 const Achievements = () => import('../views/Achievements.vue')
-const ResponsiveTest = () => import('../views/ResponsiveTest.vue')
 const VoiceChatView = () => import('../views/VoiceChatView.vue')
 
 // Auth views
@@ -229,15 +228,6 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
-    path: '/responsive-test',
-    component: ResponsiveTest,
-    meta: {
-      title: 'Prueba responsive',
-      requiresAuth: true,
-      allowedRoles: ['teacher', 'student', 'admin'],
-    },
-  },
-  {
     path: '/voice-chat',
     component: VoiceChatView,
     meta: {
@@ -247,10 +237,24 @@ const routes: RouteRecordRaw[] = [
     },
   },
 
-  // Catch all route
+  // Legal mínimo
+  {
+    path: '/privacidad',
+    component: () => import('../views/legal/PrivacyView.vue'),
+    meta: { title: 'Privacidad', requiresAuth: false },
+  },
+  {
+    path: '/terminos',
+    component: () => import('../views/legal/TermsView.vue'),
+    meta: { title: 'Condiciones de uso', requiresAuth: false },
+  },
+
+  // 404 propia: antes cualquier ruta desconocida mandaba al panel (o al login)
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/dashboard',
+    name: 'not-found',
+    component: () => import('../views/NotFoundView.vue'),
+    meta: { title: 'Página no encontrada', requiresAuth: false },
   },
 ]
 

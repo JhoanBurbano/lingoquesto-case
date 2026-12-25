@@ -87,7 +87,7 @@ const getLevelColor = (level: string) => {
             </div>
           </div>
           <div v-if="student.metrics.progressStatus.status === 'needs-attention'" class="ml-2">
-            <Badge class="bg-red-100 text-red-700 border-red-200">Necesita Atención</Badge>
+            <Badge class="bg-red-100 text-red-700 border-red-200">Necesita atención</Badge>
           </div>
         </div>
 

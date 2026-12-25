@@ -298,3 +298,37 @@ html {
 .lq-rise-2 {
   animation-delay: 0.12s;
 }
+
+/* Texto largo de las páginas legales */
+.prose-lq {
+  color: #374151;
+  line-height: 1.65;
+}
+.prose-lq h2 {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #111827;
+  margin: 1.75rem 0 0.5rem;
+}
+.prose-lq p,
+.prose-lq ul {
+  margin: 0 0 0.75rem;
+}
+.prose-lq ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-lq li {
+  margin-bottom: 0.4rem;
+}
+.prose-lq a {
+  color: #6b4fe0;
+  text-decoration: underline;
+}
+.prose-lq code {
+  font-size: 0.875em;
+  background: #f4f0ff;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+}

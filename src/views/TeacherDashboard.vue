@@ -58,7 +58,7 @@
               <template #icon>
                 <Plus class="w-4 h-4" />
               </template>
-              <span class="hidden sm:inline">Nuevo Estudiante</span>
+              <span class="hidden sm:inline">Nuevo estudiante</span>
               <span class="sm:hidden">Nuevo</span>
             </GradientButton>
           </div>

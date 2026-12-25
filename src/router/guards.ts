@@ -11,7 +11,14 @@ export const PUBLIC_ROUTES = [
   '/auth/forgot-password',
   '/auth/reset-password',
   '/auth/callback',
+  '/privacidad',
+  '/terminos',
 ]
+
+/** Pública si está en la lista o si la ruta lo declara (p. ej. la página 404). */
+export function isPublicPath(path: string, meta?: { requiresAuth?: unknown }) {
+  return PUBLIC_ROUTES.includes(path) || meta?.requiresAuth === false
+}
 
 export interface RouteMeta {
   requiresAuth?: boolean
@@ -38,7 +45,7 @@ export const authGuard = async (
   }
 
   // Check if the target route is public
-  const isPublicRoute = PUBLIC_ROUTES.includes(to.path)
+  const isPublicRoute = isPublicPath(to.path, to.meta)
 
   // Check if user is authenticated
   const isAuthenticated = authStore.isAuthenticated

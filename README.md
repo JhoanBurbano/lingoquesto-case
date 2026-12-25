@@ -1,310 +1,78 @@
-# 🎯 LingoQuesto - Plataforma Educativa de Idiomas
+# LingoQuesto
 
-> **Sistema integral de gestión educativa para profesores de idiomas con gamificación, chat de voz y seguimiento de progreso**
+Tutor de IA para practicar idiomas hablando, con un panel para que el profesor vea quién avanza y quién necesita ayuda. Caso de estudio de UX/UI y frontend de Jhoan Burbano.
 
-## 🚀 Características Principales
+**Demo:** https://lingoquesto-case.vercel.app · sin registro, con datos de ejemplo.
 
-### 📊 **Dashboard del Profesor**
+## Probar el demo
 
-- **Métricas en tiempo real**: Estudiantes activos, sesiones completadas, progreso general
-- **Filtros avanzados**: Búsqueda por nombre, email, nivel, estado de atención
-- **Vistas múltiples**: Tabla, tarjetas y vista detallada de estudiantes
-- **Ordenamiento inteligente**: Por puntos, nivel, fecha de registro, etc.
+1. Abre https://lingoquesto-case.vercel.app y pulsa **Entrar al demo**.
+2. Estarás dentro como «Profesora Demo». La cabecera lo marca con **Demo · datos de ejemplo**.
+3. Recorre el panel del profesor, abre la ficha de un estudiante, entra a **Práctica oral** y graba un mensaje de voz (se queda en tu navegador).
 
-### 🎖️ **Sistema de Logros e Insignias**
+Para entrar directo a una pantalla: `/demo?to=/oral-practice`, `/demo?to=/achievements`, etc. Todas las rutas y las URL para grabar están en [`docs/DEMO.md`](docs/DEMO.md).
 
-- **4 niveles de rareza**: Común, Raro, Épico, Legendario
-- **Insignias personalizadas**:
-  - 🎤 Primera Conversación (Común)
-  - 🔊 Dominio de Audio (Épico)
-  - 🔥 Racha Activa (Raro)
-  - 📈 Progreso Constante (Raro)
-  - 📚 Contenido de Lectura (Común)
-  - 👑 Rey del Aprendizaje (Legendario)
-  - 📅 Asistencia Perfecta (Raro)
-  - ⭐ Estrella del Mes (Legendario)
-- **Podium de ranking** con posiciones #1, #2, #3
-- **Asignación manual** de insignias por parte del profesor
+> **Estado del backend.** El proyecto de Supabase original ya no responde, así que el inicio de sesión, el registro y el chat de voz en tiempo real (`/voice-chat`) no funcionan. La app lo avisa en esas pantallas y ofrece el demo. Las personas, salas y cifras del demo son inventadas.
 
-### 🗣️ **Práctica Oral con Chat de Voz**
+## Qué incluye
 
-- **Grabación de audio** en tiempo real
-- **Reproducción con controles** de velocidad (1x, 1.5x, 2x)
-- **Reacciones con emojis** personalizados (celebración, cool, excitado, divertido, triste)
-- **Sincronización cross-tab** para múltiples ventanas
-- **Historial de mensajes** con timestamps
+- **Panel del profesor:** métricas del grupo, búsqueda y filtros por nivel y estado, vistas de tarjetas, tabla y detalle, ficha de cada estudiante.
+- **Práctica oral:** sala de conversación con mensajes de voz, reproducción y reacciones.
+- **Logros:** insignias por rareza y podio.
+- **Caso de estudio:** el proceso de diseño en diapositivas (`/slides`).
+- **Páginas públicas:** bienvenida, privacidad, condiciones de uso y 404 propia.
 
-### 👥 **Gestión de Estudiantes**
+## Correrlo en local
 
-- **Perfiles completos**: Nombre, email, nivel, puntos, insignias
-- **Seguimiento de progreso** con métricas visuales
-- **Vista de tarjetas** con información resumida
-- **Vista detallada** con historial completo
-- **Filtros por nivel**: A1, A2, B1, B2
-
-### 📚 **Contenido Educativo**
-
-- **Slides interactivos** para diferentes temas
-- **Sistema de actividades** con progreso visual
-- **Contenido personalizable** por nivel de estudiante
-
-### 🎨 **Interfaz y UX**
-
-- **Diseño responsivo** para móvil y desktop
-- **Tema personalizado** con gradientes de marca
-- **Componentes atómicos** reutilizables
-- **Navegación intuitiva** con sidebar colapsible
-- **Fuente Satoshi** para mejor legibilidad
-
-## 🛠️ **Stack Tecnológico**
-
-### **Frontend**
-
-- **Vue 3** con Composition API
-- **TypeScript** para tipado estricto
-- **Vite** como bundler y dev server
-- **Tailwind CSS v4** para estilos
-- **Pinia** para gestión de estado
-
-### **Componentes**
-
-- **Atomic Design**: Atoms, Molecules, Layouts, Views
-- **Radix Vue** para primitivos de UI
-- **Lucide Vue Next** para iconografía
-- **Vue Sonner** para notificaciones
-
-### **Testing**
-
-- **Vitest** para tests unitarios
-- **Playwright** para tests E2E
-- **Vue Testing Library** para tests de componentes
-
-### **Herramientas de Desarrollo**
-
-- **ESLint** + **Oxlint** para linting
-- **Prettier** para formateo de código
-- **TypeScript strict mode** habilitado
-
-## 📁 **Estructura del Proyecto**
-
-```
-lingoquesto-pt/
-├── src/
-│   ├── components/
-│   │   ├── atoms/          # Componentes básicos (Button, Badge, Input)
-│   │   ├── molecules/      # Componentes compuestos (Card, Dialog, Tabs)
-│   │   ├── layouts/        # Layouts de aplicación
-│   │   └── ...            # Componentes específicos
-│   ├── views/              # Páginas principales
-│   ├── stores/             # Estado global con Pinia
-│   ├── composables/        # Lógica reutilizable
-│   ├── types/              # Definiciones de TypeScript
-│   ├── utils/              # Funciones utilitarias
-│   └── styles/             # Estilos globales y Tailwind
-├── public/                 # Assets estáticos
-├── e2e/                   # Tests end-to-end
-└── docs/                  # Documentación del proyecto
-```
-
-## 🚀 **Instalación y Uso**
-
-### **Prerrequisitos**
-
-- Node.js 18+
-- Yarn o npm
-
-### **Instalación**
+Requisitos: Node.js 20.19+ o 22.12+ y Yarn 1.
 
 ```bash
-# Clonar repositorio
-git clone <repository-url>
-cd lingoquesto-pt
-
-# Instalar dependencias
 yarn install
-
-# Configurar variables de entorno
-cp .env.example .env
+yarn dev
 ```
 
-### **Scripts Disponibles**
+Abre http://localhost:5173 y entra al demo. No hace falta ninguna variable de entorno: sin las de Supabase la app arranca igual y el demo funciona.
+
+Variables opcionales (en `.env.local`):
+
+| Variable | Para qué |
+|---|---|
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Backend real (login, registro, chat de voz) |
+| `VITE_CLARITY_ID` | Microsoft Clarity, solo tras el consentimiento de la persona. Ver [`docs/EVENTOS.md`](docs/EVENTOS.md) |
+
+## Comprobaciones
 
 ```bash
-# Desarrollo
-yarn dev              # Servidor de desarrollo
-yarn build            # Build de producción
-yarn preview          # Preview del build
-
-# Testing
-yarn test:unit        # Tests unitarios
-yarn test:e2e         # Tests end-to-end
-yarn test:coverage    # Cobertura de tests
-
-# Calidad de código
-yarn lint             # Linting con ESLint
-yarn type-check       # Verificación de tipos
-yarn format           # Formateo con Prettier
+yarn lint          # oxlint + eslint
+yarn type-check    # vue-tsc
+npx vitest run     # tests unitarios
+yarn build         # tipos + build de producción
+yarn preview       # sirve el build en http://localhost:4173
 ```
 
-## 🎯 **Funcionalidades Implementadas**
+Antes de fusionar, abre el build con `yarn preview`: hay errores que solo aparecen compilados (ver la nota sobre `import.meta.env` en `src/lib/analytics.ts`).
 
-### **1. Sistema de Autenticación y Usuarios**
+## Despliegue
 
-- Login con nickname personalizado
-- Gestión de sesiones de chat
-- Perfiles de usuario con avatares
+El proyecto `lingoquesto-case` de Vercel está conectado a este repositorio: cada fusión en `main` despliega producción en https://lingoquesto-case.vercel.app, y cada PR genera una preview. `vercel.json` reescribe todas las rutas a `index.html` (SPA). Las variables de entorno se configuran en Vercel › Settings › Environment Variables; las `VITE_*` se incrustan al compilar, así que tras cambiarlas hay que volver a desplegar.
 
-### **2. Dashboard del Profesor**
+## Medición y privacidad
 
-- Métricas en tiempo real
-- Filtros avanzados de estudiantes
-- Vistas múltiples (tabla, tarjetas, detalle)
-- Sistema de búsqueda inteligente
+- **Vercel Web Analytics** (sin cookies): páginas vistas y eventos de producto. Lista en [`docs/EVENTOS.md`](docs/EVENTOS.md).
+- **Microsoft Clarity:** solo con `VITE_CLARITY_ID` y si la persona acepta el aviso. Hoy no hay ID configurado.
+- Qué se guarda y qué se mide, para quien visita: `/privacidad`.
 
-### **3. Gestión de Estudiantes**
+## Documentación de producto
 
-- CRUD completo de perfiles
-- Seguimiento de progreso
-- Asignación de insignias
-- Historial de actividades
+| Documento | Contenido |
+|---|---|
+| [`docs/AUDITORIA-PRODUCTO.md`](docs/AUDITORIA-PRODUCTO.md) | Propuesta de valor, recorrido de punta a punta, fricciones y brechas |
+| [`docs/KPIS.md`](docs/KPIS.md) | North Star, KPIs, fórmulas y guardarraíles |
+| [`docs/USABILIDAD.md`](docs/USABILIDAD.md) | Heurísticas de Nielsen, WCAG 2.2 AA y guion de prueba con usuarios |
+| [`docs/RFM.md`](docs/RFM.md) | Checklist de «listo para mercado» con evidencia |
+| [`docs/DEMO.md`](docs/DEMO.md) | Rutas del demo y URL para grabar |
+| [`docs/EVENTOS.md`](docs/EVENTOS.md) | Eventos de analítica y configuración de Clarity |
 
-### **4. Sistema de Gamificación**
+## Stack
 
-- Insignias por logros
-- Sistema de puntos
-- Ranking de estudiantes
-- Podium de posiciones
-
-### **5. Chat de Voz**
-
-- Grabación de audio
-- Reproducción con controles
-- Reacciones con emojis
-- Sincronización multi-tab
-
-### **6. Contenido Educativo**
-
-- Slides interactivos
-- Actividades por nivel
-- Progreso visual
-- Contenido personalizable
-
-## 🔧 **Configuración Avanzada**
-
-### **Variables de Entorno**
-
-```env
-# Configuración de desarrollo
-VITE_APP_TITLE=LingoQuesto
-VITE_APP_VERSION=1.0.0
-
-# Configuración de API (futuro)
-VITE_API_URL=http://localhost:3000
-VITE_WS_URL=ws://localhost:3000
-```
-
-### **Tailwind CSS**
-
-- Configuración personalizada con colores de marca
-- Sistema de gradientes para insignias
-- Componentes responsivos
-- Utilidades personalizadas
-
-### **TypeScript**
-
-- Configuración estricta habilitada
-- Tipos personalizados para el dominio
-- Interfaces para componentes
-- Generics para utilidades
-
-## 📊 **Métricas de Calidad**
-
-### **Cobertura de Tests**
-
-- **Objetivo**: ≥80% de cobertura
-- **Tests unitarios**: Componentes principales
-- **Tests E2E**: Flujos críticos de usuario
-
-### **Performance**
-
-- **Bundle inicial**: ≤200KB gzip
-- **Chunk principal**: ≤150KB gzip
-- **Tiempo de bloqueo**: <250ms
-
-### **Linting y Tipos**
-
-- **ESLint**: 0 errores
-- **TypeScript**: 0 errores de tipos
-- **Prettier**: Formateo consistente
-
-## 🚧 **Roadmap y Mejoras Futuras**
-
-### **Fase 1 (Completada)**
-
-- ✅ Sistema base de componentes
-- ✅ Dashboard del profesor
-- ✅ Gestión de estudiantes
-- ✅ Sistema de insignias
-- ✅ Chat de voz básico
-
-### **Fase 2 (En desarrollo)**
-
-- 🔄 API backend para persistencia
-- 🔄 Sistema de autenticación real
-- 🔄 Base de datos de estudiantes
-- 🔄 Notificaciones en tiempo real
-
-### **Fase 3 (Planificada)**
-
-- 📋 Sistema de lecciones
-- 📋 Ejercicios interactivos
-- 📋 Reportes avanzados
-- 📋 Integración con LMS externos
-
-## 🤝 **Contribución**
-
-### **Estándares de Código**
-
-- **Conventional Commits** para mensajes
-- **Branch naming**: `feature/`, `fix/`, `docs/`
-- **Code review** obligatorio
-- **Tests** para nuevas funcionalidades
-
-### **Proceso de Desarrollo**
-
-1. Fork del repositorio
-2. Crear branch para feature
-3. Implementar cambios con tests
-4. Crear Pull Request
-5. Code review y merge
-
-## 📝 **Changelog**
-
-### **v1.0.0** - Lanzamiento Inicial
-
-- 🎉 Sistema completo de gestión educativa
-- 🎖️ Sistema de insignias y gamificación
-- 🗣️ Chat de voz con reacciones
-- 📊 Dashboard del profesor
-- 👥 Gestión completa de estudiantes
-- 🎨 Interfaz moderna y responsiva
-
-## 📄 **Licencia**
-
-Este proyecto está bajo la licencia MIT. Ver [LICENSE](LICENSE) para más detalles.
-
-## 👨‍💻 **Equipo**
-
-- **Desarrollo**: Equipo de Product Engineering
-- **Diseño**: UX/UI Team
-- **Testing**: QA Team
-
-## 📞 **Soporte**
-
-- **Documentación**: [docs/](docs/)
-- **Issues**: [GitHub Issues](https://github.com/org/lingoquesto-pt/issues)
-- **Discusiones**: [GitHub Discussions](https://github.com/org/lingoquesto-pt/discussions)
-
----
-
-**LingoQuesto** - Transformando la educación de idiomas con tecnología moderna 🚀
+Vue 3 + TypeScript, Vite (rolldown-vite), Pinia, Vue Router, Tailwind CSS v4, `@vueuse/motion`, vue-sonner, Supabase JS, Vitest y Playwright.

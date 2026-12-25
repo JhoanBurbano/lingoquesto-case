@@ -5,47 +5,60 @@
 
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
     <!-- Meta tags -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Plataforma educativa de idiomas con gamificación, chat de voz y seguimiento de progreso para profesores y estudiantes"
+      content="LingoQuesto: tutor de IA para practicar idiomas hablando. Recorre el demo sin registro: panel del profesor, práctica oral con mensajes de voz y logros."
     />
-    <meta
-      name="keywords"
-      content="educación, idiomas, gamificación, chat de voz, aprendizaje, profesores, estudiantes"
-    />
+    <link rel="canonical" href="https://lingoquesto-case.vercel.app/welcome" />
     <meta name="author" content="Jhoan Burbano" />
     <meta name="theme-color" content="#967afe" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Compartir (Open Graph y X) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="LingoQuesto - Plataforma Educativa de Idiomas" />
+    <meta property="og:site_name" content="LingoQuesto" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://lingoquesto-case.vercel.app/welcome" />
+    <meta property="og:title" content="LingoQuesto · Tutor de IA para práctica oral" />
     <meta
       property="og:description"
-      content="Transformando la educación de idiomas con tecnología moderna"
+      content="Demo sin registro: panel del profesor, práctica oral con mensajes de voz y logros."
     />
-    <meta property="og:image" content="/favicon.svg" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="LingoQuesto - Plataforma Educativa de Idiomas" />
+    <meta property="og:image" content="https://lingoquesto-case.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
-      property="twitter:description"
-      content="Transformando la educación de idiomas con tecnología moderna"
+      property="og:image:alt"
+      content="LingoQuesto, tutor de IA para práctica oral de idiomas. Demo sin registro."
     />
-    <meta property="twitter:image" content="/favicon.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LingoQuesto · Tutor de IA para práctica oral" />
+    <meta
+      name="twitter:description"
+      content="Demo sin registro: panel del profesor, práctica oral con mensajes de voz y logros."
+    />
+    <meta name="twitter:image" content="https://lingoquesto-case.vercel.app/og-image.png" />
 
     <!-- Satoshi desde Fontshare, su distribuidor oficial (Google Fonts no la ofrece) -->
     <link rel="preconnect" href="https://api.fontshare.com" />
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <!-- Sin bloquear el primer pintado: se aplica al cargar (display=swap evita texto invisible) -->
     <link
       href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Preload critical assets -->
     <link rel="preload" href="/assets/lingosto-waiting.lottie" as="fetch" crossorigin />

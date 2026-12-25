@@ -17,6 +17,7 @@ export type EventName =
   | 'support_contact'
   | 'logout'
   | 'consent_set'
+  | 'page_not_found'
 
 type Props = Record<string, string | number | boolean | null>
 

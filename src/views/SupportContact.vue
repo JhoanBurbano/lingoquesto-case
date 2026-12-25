@@ -71,7 +71,7 @@
             ></path>
           </svg>
           <span class="font-medium">
-            {{ authStore.isAuthenticated ? 'Volver al Dashboard' : 'Volver al inicio' }}
+            {{ authStore.isAuthenticated ? 'Volver al panel' : 'Volver al inicio' }}
           </span>
         </router-link>
       </div>
